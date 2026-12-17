@@ -29,3 +29,17 @@ add_executable(pixel_shuffle
 target_include_directories(pixel_shuffle PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include")
 target_include_directories(pixel_shuffle SYSTEM PRIVATE "${stb_SOURCE_DIR}")
 target_link_libraries(pixel_shuffle PRIVATE Threads::Threads)
+
+enable_testing()
+
+add_executable(integration_test
+    tests/integration_test.cpp
+    src/image.cpp
+    src/shuffle.cpp
+)
+
+target_include_directories(integration_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include")
+target_include_directories(integration_test SYSTEM PRIVATE "${stb_SOURCE_DIR}")
+target_link_libraries(integration_test PRIVATE Threads::Threads)
+
+add_test(NAME IntegrationTest COMMAND integration_test)
